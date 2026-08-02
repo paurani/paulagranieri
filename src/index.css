@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/fraunces/standard.css";
+@import "@fontsource-variable/fraunces/standard-italic.css";
+@import "@fontsource-variable/inter-tight";
+
+@theme {
+  /* ---- Palette: cool neutral "editorial catalogue" + Deep Plum accent ---- */
+  /* Light values live here; dark overrides live in the [data-theme="dark"] block below. */
+  --color-paper: #fcfcfd;
+  --color-paper-dim: #f3f4f6;
+  --color-paper-deep: #eaebee;
+  --color-ink: #0f0f10;
+  --color-ink-soft: #60646b;
+  --color-ink-faint: #6e727b;
+  --color-accent: #3b2434;
+  --color-accent-fill: #3b2434;
+  --color-accent-foreground: #fcfcfd;
+  --color-accent-soft: #5a3850;
+  --color-accent-wash: #f2edf0;
+  --color-line: #e6e8ec;
+  --color-line-soft: #eef0f2;
+
+  /* ---- Type families ---- */
+  --font-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Fluid type scale ---- */
+  --text-display: clamp(2.75rem, 1.9rem + 3.6vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-h1: clamp(2.1rem, 1.65rem + 2.1vw, 3.5rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.015em;
+
+  --text-h2: clamp(1.65rem, 1.4rem + 1.1vw, 2.35rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h3: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  --text-h3--line-height: 1.25;
+
+  --text-body-lg: clamp(1.05rem, 1rem + 0.2vw, 1.2rem);
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.06em;
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/*
+  Dark theme — not an inversion. Warmth is removed the same way in both directions:
+  a near-black cool surface, a slightly-lifted "Surface" tone for cards, and the
+  Deep Plum accent split into two values so contrast stays AA-safe:
+  --color-accent (text/links/focus) is lightened for 4.5:1+ against the dark surface;
+  --color-accent-fill (button/chip fills) keeps the spec's literal Plum, paired with
+  --color-accent-foreground text for legibility on top of it.
+*/
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0e0f11;
+  --color-paper-dim: #17191d;
+  --color-paper-deep: #1d2024;
+  --color-ink: #f4f5f7;
+  --color-ink-soft: #b7bcc4;
+  --color-ink-faint: #8b909a;
+  --color-accent: #a56c86;
+  --color-accent-fill: #8a5a73;
+  --color-accent-foreground: #f4f5f7;
+  --color-accent-soft: #b98ba1;
+  --color-accent-wash: #201720;
+  --color-line: #2a2e35;
+  --color-line-soft: #333842;
+}
+
+:root:not([data-theme="dark"]) {
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    background: var(--color-paper);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" 1, "cv05" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent-fill);
+    color: var(--color-accent-foreground);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 480;
+  }
+
+  /* Smooth, deliberate crossfade when the theme changes — not a flash, not a redesign. */
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
