@@ -18,6 +18,7 @@ export interface UiStrings {
   };
   interestedHeadline: [string, string];
   works: {
+    myLatest: string;
     selectedWorks: string;
   };
   caseStudy: {
@@ -77,6 +78,7 @@ export const uiEn: UiStrings = {
   },
   interestedHeadline: ["Interested in", "my work?"],
   works: {
+    myLatest: "My latest",
     selectedWorks: "Selected works",
   },
   caseStudy: {
@@ -142,6 +144,7 @@ export const uiEs: UiStrings = {
   },
   interestedHeadline: ["¿Interesado en", "mi trabajo?"],
   works: {
+    myLatest: "Mis últimos",
     selectedWorks: "Trabajos seleccionados",
   },
   caseStudy: {

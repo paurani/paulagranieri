@@ -9,14 +9,12 @@ export function Works() {
   const site = useSiteContent();
   const ui = useUiStrings();
   const caseStudies = useCaseStudies();
-  const years = caseStudies.map((c) => Number(c.year));
-  const range = `${Math.min(...years)}–${Math.max(...years)}`;
 
   return (
     <>
       <section className="mx-auto max-w-[1200px] px-4 pb-16 pt-36 sm:px-6 sm:pt-44">
         <Reveal>
-          <Kicker>{range}</Kicker>
+          <Kicker>{ui.works.myLatest}</Kicker>
           <h1 className="mt-3 font-display text-h1 text-ink">{ui.works.selectedWorks}</h1>
         </Reveal>
       </section>
