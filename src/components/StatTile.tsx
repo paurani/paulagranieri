@@ -1,3 +1,5 @@
+import { CountUp } from "@/components/CountUp";
+
 interface StatTileProps {
   label: string;
   value: string;
@@ -14,7 +16,7 @@ export function StatTile({ label, value, emphasis }: StatTileProps) {
             : "font-display text-h3 text-ink"
         }
       >
-        {value}
+        <CountUp value={value} />
       </p>
       <p className="mt-1 font-sans text-small text-ink-soft">{label}</p>
     </div>

@@ -46,12 +46,23 @@ export function Nav() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `font-sans text-[0.9rem] text-ink transition-colors hover:text-accent ${
-                  isActive ? "text-accent" : ""
+                `relative py-1 font-sans text-[0.9rem] transition-colors hover:text-accent ${
+                  isActive ? "text-accent" : "text-ink"
                 }`
               }
             >
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-indicator"
+                      className="absolute inset-x-0 -bottom-0.5 h-px bg-accent"
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
           <LanguageSwitch />
