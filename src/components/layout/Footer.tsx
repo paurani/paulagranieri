@@ -17,7 +17,7 @@ export function Footer() {
                 <a
                   key={link.label}
                   href={link.href}
-                  download={link.download}
+                  download={link.download ? "Paula-G-Ranieri-CV.pdf" : undefined}
                   target={isExternal ? "_blank" : undefined}
                   rel={isExternal ? "noopener noreferrer" : undefined}
                   className="group inline-flex items-center gap-1 font-sans text-sm text-ink-soft transition-colors hover:text-accent"

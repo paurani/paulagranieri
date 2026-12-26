@@ -14,6 +14,7 @@ export interface UiStrings {
   hero: {
     greetingPrefix: string;
     headlineTokens: HeroToken[];
+    subline: string;
     previouslyDesignedAt: string;
   };
   interestedHeadline: [string, string];
@@ -50,6 +51,21 @@ export interface UiStrings {
     body: string;
     backToHome: string;
   };
+  actions: {
+    skipToContent: string;
+    copyEmail: string;
+    emailCopied: string;
+    backToTop: string;
+    viewCase: string;
+    viewWork: string;
+    before: string;
+    after: string;
+    flowTitle: string;
+    flowNote: string;
+    process: string;
+    enlarge: string;
+    zoom: string;
+  };
   footer: {
     builtWithCare: string;
   };
@@ -66,15 +82,13 @@ export const uiEn: UiStrings = {
   hero: {
     greetingPrefix: "Hello! I’m",
     headlineTokens: [
-      { text: "7+ years", tone: "ink" },
-      { text: "designing", tone: "faint" },
-      { text: "0→1", tone: "ink" },
-      { text: "and", tone: "faint" },
-      { text: "scale-stage", tone: "ink" },
-      { text: "products across", tone: "faint" },
-      { text: "FinTech, SaaS, Health, and AI.", tone: "ink" },
+      { text: "Designing complex products with", tone: "ink" },
+      { text: "clarity, strategy,", tone: "faint" },
+      { text: "and measurable impact.", tone: "ink" },
     ],
-    previouslyDesignedAt: "Previously designed consumer and business products at",
+    subline:
+      "Senior Product Designer with 6+ years of experience across FinTech, EdTech, B2B SaaS, and AI-powered platforms. From 0-to-1 discovery to scaling products, I turn complex business requirements into intuitive experiences.",
+    previouslyDesignedAt: "Selected work:",
   },
   interestedHeadline: ["Interested in", "my work?"],
   works: {
@@ -99,7 +113,7 @@ export const uiEn: UiStrings = {
     kicker: "About",
     headline: "Complex products deserve simple decisions.",
     bio: (name, years) => [
-      `I'm ${name}, a senior product designer with ${years} years designing 0→1 and scale-stage products — mostly in the places where money, health, or time are on the line, and a confusing screen has a real cost.`,
+      `I'm ${name}, a senior product designer with ${years} years designing 0→1 and scale-stage products — across FinTech, EdTech, B2B SaaS, and AI-driven workflows, where a confusing screen has a real cost.`,
       `My favorite problems aren't about adding a feature — they're about finding the one decision that unlocks everything else: a status nobody could see, a form nobody finished, a moment of trust nobody designed for. I work closest with product and engineering, and I care more about what shipped and changed than what shipped and looked nice in a deck.`,
       `Outside client and full-time work, I build small, sharp personal tools — partly to stay hands-on with code, partly because constraints are more fun when nobody assigned them to you.`,
     ],
@@ -115,6 +129,21 @@ export const uiEn: UiStrings = {
     headline: "This page wandered off.",
     body: "The page you're looking for doesn't exist, or has moved.",
     backToHome: "Back to home",
+  },
+  actions: {
+    skipToContent: "Skip to content",
+    copyEmail: "Copy email",
+    emailCopied: "Email copied",
+    backToTop: "Back to top",
+    viewCase: "View case study",
+    viewWork: "View selected work",
+    before: "Before",
+    after: "After",
+    flowTitle: "What changed",
+    process: "Inside the process",
+    enlarge: "Enlarge",
+    zoom: "Zoom",
+    flowNote: "A simplified view of the flow. Switch to compare.",
   },
   footer: {
     builtWithCare: "Built with care.",
@@ -132,15 +161,13 @@ export const uiEs: UiStrings = {
   hero: {
     greetingPrefix: "¡Hola! Soy",
     headlineTokens: [
-      { text: "7+ años", tone: "ink" },
-      { text: "diseñando", tone: "faint" },
-      { text: "0→1", tone: "ink" },
-      { text: "y", tone: "faint" },
-      { text: "productos", tone: "ink" },
-      { text: "escalables", tone: "faint" },
-      { text: "FinTech, SaaS, Salud e IA.", tone: "ink" },
+      { text: "Diseño productos complejos con", tone: "ink" },
+      { text: "claridad, estrategia", tone: "faint" },
+      { text: "e impacto medible.", tone: "ink" },
     ],
-    previouslyDesignedAt: "Diseñé productos digitales en",
+    subline:
+      "Senior Product Designer con más de 6 años de experiencia en FinTech, EdTech, SaaS B2B y plataformas con IA. Del discovery 0→1 al escalado, convierto requisitos de negocio complejos en experiencias intuitivas.",
+    previouslyDesignedAt: "Trabajos seleccionados:",
   },
   interestedHeadline: ["¿Interesado en", "mi trabajo?"],
   works: {
@@ -165,7 +192,7 @@ export const uiEs: UiStrings = {
     kicker: "Acerca de",
     headline: "Los productos complejos merecen decisiones simples.",
     bio: (name, years) => [
-      `Soy ${name}, especialista en diseño de producto senior con ${years} años diseñando productos 0→1 escalables — sobre todo en contextos donde el dinero, la salud o el tiempo están en juego, y donde una pantalla confusa tiene un costo real.`,
+      `Soy ${name}, especialista en diseño de producto senior con ${years} años diseñando productos 0→1 escalables — en FinTech, EdTech, SaaS B2B y flujos con IA, donde una pantalla confusa tiene un costo real.`,
       `Mis problemas favoritos no son sobre añadir una función — son sobre encontrar la única decisión que desbloquea todo lo demás: un estado que nadie podía ver, un formulario que nadie terminaba, un momento de confianza que nadie diseñó. Trabajo más de cerca con producto e ingeniería, y me importa más lo que se lanzó y cambió que lo que se lanzó y se veía bien en una presentación.`,
       `Fuera del trabajo con clientes y a tiempo completo, construyo herramientas personales pequeñas y precisas — en parte para seguir con las manos en el código, en parte porque las restricciones son más divertidas cuando nadie te las asignó.`,
     ],
@@ -181,6 +208,21 @@ export const uiEs: UiStrings = {
     headline: "Esta página se perdió por el camino.",
     body: "La página que buscas no existe, o se ha movido.",
     backToHome: "Volver al inicio",
+  },
+  actions: {
+    skipToContent: "Saltar al contenido",
+    copyEmail: "Copiar email",
+    emailCopied: "Email copiado",
+    backToTop: "Volver arriba",
+    viewCase: "Ver caso",
+    viewWork: "Ver trabajos",
+    before: "Antes",
+    after: "Después",
+    flowTitle: "Qué cambió",
+    process: "Dentro del proceso",
+    enlarge: "Ampliar",
+    zoom: "Zoom",
+    flowNote: "Vista simplificada del flujo. Alterná para comparar.",
   },
   footer: {
     builtWithCare: "Hecho con cuidado.",

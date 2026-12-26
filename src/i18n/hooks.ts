@@ -15,12 +15,9 @@ export function useUiStrings() {
   return locale === "es" ? uiEs : uiEn;
 }
 
-const HIDDEN_CASE_STUDY_SLUGS = new Set(["flowstate", "rain-ops"]);
-
 export function useCaseStudies(): CaseStudy[] {
   const { locale } = useLanguage();
-  const list = locale === "es" ? caseStudiesEs : caseStudiesEn;
-  return list.filter((study) => !HIDDEN_CASE_STUDY_SLUGS.has(study.slug));
+  return locale === "es" ? caseStudiesEs : caseStudiesEn;
 }
 
 export function useCaseStudy(slug: string | undefined): CaseStudy | undefined {

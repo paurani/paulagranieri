@@ -13,8 +13,6 @@ Save into `public/images/case-studies/`, named after each case study's `slug` (f
 - `community-k12.jpg`
 - `merchant-business.jpg`
 - `management-tool.jpg`
-- `flowstate.jpg`
-- `rain-ops.jpg`
 
 Used both in the grid cards (Home/Work) and the case study detail hero. Recommended: at
 least 1600×900px (16:9), landscape, since it's cropped with `object-cover` — keep the

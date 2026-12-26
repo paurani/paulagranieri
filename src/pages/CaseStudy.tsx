@@ -2,6 +2,10 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useCaseStudies, useCaseStudy, useSiteContent, useUiStrings } from "@/i18n/hooks";
 import { CaseStudyImage } from "@/components/CaseStudyImage";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { BeforeAfter } from "@/components/BeforeAfter";
+import { ProcessGallery } from "@/components/ProcessGallery";
+import { Decision } from "@/components/Decision";
 import { StatTile } from "@/components/StatTile";
 import { Kicker } from "@/components/Kicker";
 import { Badge } from "@/components/ui/badge";
@@ -23,13 +27,14 @@ export function CaseStudy() {
 
   return (
     <>
+      <ScrollProgress />
       <section className="mx-auto max-w-[1200px] px-4 pt-32 sm:px-6 sm:pt-40">
         <Reveal>
           <Link
             to="/work"
-            className="inline-flex items-center gap-2 font-sans text-small text-ink-soft transition-colors hover:text-accent"
+            className="group inline-flex items-center gap-2 font-sans text-small text-ink-soft transition-colors hover:text-accent"
           >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" strokeWidth={1.75} />
             {ui.caseStudy.allWorks}
           </Link>
         </Reveal>
@@ -114,6 +119,9 @@ export function CaseStudy() {
         </div>
       </section>
 
+      <BeforeAfter key={study.slug} slug={study.slug} />
+      <ProcessGallery key={`process-${study.slug}`} slug={study.slug} />
+
       <Separator className="mx-auto max-w-[1200px]" />
 
       <section className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 sm:py-28">
@@ -127,15 +135,7 @@ export function CaseStudy() {
           <div className="flex flex-col gap-12">
             {study.decisions.map((d, i) => (
               <Reveal key={d.title} delay={0.1 + i * 0.06}>
-                <div className="grid grid-cols-[auto_1fr] gap-5">
-                  <span className="font-display text-h3 text-ink-faint">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-h3 text-ink">{d.title}</h3>
-                    <p className="mt-3 max-w-2xl text-body text-ink-soft">{d.body}</p>
-                  </div>
-                </div>
+                <Decision number={i + 1} title={d.title} body={d.body} />
               </Reveal>
             ))}
           </div>

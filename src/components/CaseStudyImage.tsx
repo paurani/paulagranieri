@@ -1,3 +1,4 @@
+import { useImageAlt } from "@/i18n/alt";
 import { useState } from "react";
 import { CaseStudyCover } from "@/components/CaseStudyCover";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,8 @@ export function CaseStudyImage({
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
 
+  const description = useImageAlt(slug, title);
+
   if (failed) {
     return <CaseStudyCover variant={coverVariant} index={index} className={className} />;
   }
@@ -30,7 +33,7 @@ export function CaseStudyImage({
     <img
       key={attempt}
       src={`/images/case-studies/${slug}.${EXTENSIONS[attempt]}`}
-      alt={title}
+      alt={description}
       loading="lazy"
       className={cn("object-cover", className)}
       onError={() => {

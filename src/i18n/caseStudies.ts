@@ -8,6 +8,7 @@ export interface CaseStudy {
   team: string;
   timeline: string;
   summary: string;
+  highlight?: string;
   problem: { heading: string; body: string };
   stats: { label: string; value: string }[];
   decisions: { title: string; body: string }[];
@@ -17,11 +18,12 @@ export interface CaseStudy {
 export const caseStudiesEn: CaseStudy[] = [
   {
     slug: "wallet-integration",
+    highlight: "+78% transaction volume after the redesign",
     title: "Digital wallet + Bank Integration",
     categories: ["App", "B2C", "FinTech"],
     year: "2021 - 2022",
     coverVariant: 0,
-    role: "SsrProduct Designer → promoted to Senior during the engagement",
+    role: "Product Designer → promoted to Senior during the engagement",
     team: "PM · PO · Tech Lead · 3 Software Engineers · QA · cross-company collaboration with MODO and Payway",
     timeline: "12 months",
     summary:
@@ -33,14 +35,14 @@ export const caseStudiesEn: CaseStudy[] = [
 However, users struggled to understand the difference between a traditional bank transfer and Wallet's "Send Money" flow. Because this experience lacked the additional authentication step present in other money movement flows, many users questioned whether the transaction was secure. On top of that, onboarding asked customers to manually enter information the bank already had, creating unnecessary friction before they could even complete their first payment.`,
 },
     stats: [
-      { label: "Transaction volume before the redesign", value: "23%" },
+      { label: "Active users before the redesign", value: "23%" },
       { label: "CSAT Rate", value: "2,8 pts" },
       { label: "Fraud cases", value: "46%" },
     ],
     decisions: [
       {
         title: "Reuse existing backend data",
-        body: "Worked with Engineering to pull existing customer information instead of asking users to re-enter it — cutting unnecessary manual input without dropping any business requirement.",
+        body: "Worked with Engineering to pull existing customer information instead of asking users to re-enter it, taking onboarding from three steps to one without dropping any business requirement.",
       },
       {
         title: "Unify the transfer experiences",
@@ -53,7 +55,7 @@ However, users struggled to understand the difference between a traditional bank
     ],
     outcome: {
       heading: "Transaction volume grew, and the flow held up over time",
-      body: "Following the redesign, transaction volume through the integration grew roughly 55% — a project-level outcome, not one attributable to design decisions alone. The product later evolved into an SDK implementation.",
+      body: "Following the redesign, transaction volume through the integration grew 78% — a project-level outcome, not one attributable to design decisions alone. The product later evolved into an SDK implementation.",
       metrics: [
         { label: "Transaction volume following the redesign", value: "+78%" },
         { label: "CSAT Rate", value: "+4,2 pts" },
@@ -63,9 +65,10 @@ However, users struggled to understand the difference between a traditional bank
   },
   {
     slug: "community-k12",
+    highlight: "0→1 community platform, in development",
     title: "K12 Social Community",
     categories: ["App & Web", "EdTech", "E-learning"],
-    year: "Ongoing - 2026",
+    year: "2025 — Present",
     coverVariant: 1,
     role: "Senior Product Designer",
     team: "3 Product Designers · 7 Devs · 2 PMs",
@@ -79,12 +82,12 @@ However, users struggled to understand the difference between a traditional bank
     stats: [
       { label: "Monthly active users", value: "68K" },
       { label: "Avg. session length", value: "15 min" },
-      { label: "None available — product still in active development.", value: "CSAT Rate" },
+      { label: "CSAT: not available yet, product in active development", value: "—" },
     ],
     decisions: [
       {
-        title: "Design for progressive disclosure",
-        body: "Rather than a static tab bar, the home screen reordered itself around what a subscriber was actually close to needing — a recharge reminder, a data top-up, a bill due date — and only surfaced one relevant cross-sell at a time. This meant giving up a merchandising grid that stakeholders liked visually but that research showed nobody scanned past row two.",
+        title: "Build reusable interaction patterns",
+        body: "Focused on interaction models that could scale across the whole community experience, instead of designing isolated flows one by one.",
       },
       {
         title: "Prioritize consistency across social experiences",
@@ -98,15 +101,12 @@ However, users struggled to understand the difference between a traditional bank
     outcome: {
       heading: "Still in progress — this case is about process, not results yet",
       body: "The platform is currently under development. Final adoption metrics and business outcomes aren't available yet, so this case study focuses on product thinking, systems design, and decision-making rather than post-launch numbers.",
-      metrics: [
-        { label: "-", value: "-" },
-        { label: "-", value: "-" },
-        { label: "-", value: "-" },
-      ],
+      metrics: [],
     },
   },
   {
     slug: "merchant-business",
+    highlight: "Branch paperwork to self-service, 86% adoption",
     title: "Merchant Acquisition",
     categories: ["App & Web", "B2B", "B2C"],
     year: "2023 - 2024",
@@ -151,11 +151,12 @@ However, users struggled to understand the difference between a traditional bank
   },
   {
     slug: "management-tool",
+    highlight: "Active time tracking from 20% to 78%",
     title: "AI-Driven redesign of time & availability tracking",
     categories: ["B2B", "Web App","SaaS"],
     year: "2023",
     coverVariant: 3,
-    role: "Consultant Product Designer",
+    role: "Senior Product Designer (Freelance)",
     team: "Solo design · 2 engineers",
     timeline: "8 months, 0→1",
     summary:
@@ -193,96 +194,14 @@ However, users struggled to understand the difference between a traditional bank
       ],
     },
   },
-  {
-    slug: "flowstate",
-    title: "Flowstate",
-    categories: ["Productivity Tool", "Web App"],
-    year: "2025",
-    coverVariant: 4,
-    role: "Independent — design & build",
-    team: "Solo",
-    timeline: "6 weeks",
-    summary:
-      "A personal project: a project tracker for people who abandon project trackers.",
-    problem: {
-      heading: "I stopped using every tracker I built within a week",
-      body: "This one started as a personal itch rather than a client brief. Every task manager I'd tried optimized for capturing everything, which meant maintaining the tool became its own project. I wanted to test a narrower premise: what if a tracker only ever showed the one next action per project, and nothing else, by default.",
-    },
-    stats: [
-      { label: "Build time", value: "6 weeks" },
-      { label: "Scope", value: "Solo, nights & weekends" },
-      { label: "Status", value: "Live, personal use" },
-    ],
-    decisions: [
-      {
-        title: "One visible next-action per project, everything else collapsed",
-        body: "The main view intentionally shows a single line per active project — its next action — with full detail one click away. The constraint forced hard prioritization decisions I'd normally avoid by writing everything down.",
-      },
-      {
-        title: "No due dates by default",
-        body: "Dates created false urgency and, ironically, more abandonment when they slipped. Flowstate orders projects by momentum (recency of progress) instead of deadline, which better matched how side-project motivation actually works.",
-      },
-    ],
-    outcome: {
-      heading: "The tool I actually kept using",
-      body: "Six months on, it's the first project tracker I've used continuously for more than a month — a small, personal proof that the constraint was the right one, even if it wouldn't suit every workflow.",
-      metrics: [
-        { label: "Continuous use", value: "6+ months" },
-        { label: "Active projects tracked", value: "14" },
-      ],
-    },
-  },
-  {
-    slug: "rain-ops",
-    title: "RAIN Ops",
-    categories: ["B2B", "SaaS", "FinTech"],
-    year: "2021",
-    coverVariant: 5,
-    role: "Senior Product Designer",
-    team: "1 Product Designer · 2 PMs · 5 Engineers",
-    timeline: "8 months",
-    summary:
-      "A reconciliation dashboard for finance teams drowning in spreadsheets exported from five other systems.",
-    problem: {
-      heading: "The real competitor was Excel, not another SaaS tool",
-      body: "Finance teams evaluating RAIN Ops kept exporting our data back into spreadsheets to do the actual reconciliation work. That wasn't a training gap — it meant the tool didn't yet do the one thing spreadsheets are good at: letting someone manipulate numbers with total confidence in what they're looking at.",
-    },
-    stats: [
-      { label: "Enterprise customers", value: "140+" },
-      { label: "Avg. rows reconciled / mo", value: "2.1M" },
-      { label: "Design timeline", value: "8 months" },
-    ],
-    decisions: [
-      {
-        title: "Design the dense table before the dashboard",
-        body: "We started from a finance-grade data table — dense, keyboard-navigable, sortable, with inline discrepancy flags — and treated summary charts as a secondary layer on top, reversing the usual dashboard-first approach. Finance leads consistently said they trusted rows over charts for reconciliation work specifically.",
-      },
-      {
-        title: "Show the source of every number, always",
-        body: "Every reconciled figure carried a visible, one-click trail back to its originating system and timestamp. This added real engineering cost to maintain provenance data end-to-end, but it directly addressed the trust gap that was sending people back to spreadsheets.",
-      },
-      {
-        title: "Bulk actions modeled on spreadsheet muscle memory",
-        body: "Multi-select, keyboard shortcuts, and drag-to-fill patterns were deliberately borrowed from spreadsheet interaction models rather than typical SaaS table patterns, lowering the switching cost for the exact behavior we were trying to replace.",
-      },
-    ],
-    outcome: {
-      heading: "Spreadsheet exports stopped being the default escape hatch",
-      body: "Export-to-spreadsheet usage among active accounts dropped sharply post-launch, and reconciliation time per close cycle fell — the clearest signal that the tool had finally out-competed the spreadsheet on its own terms.",
-      metrics: [
-        { label: "Spreadsheet export rate", value: "-61%" },
-        { label: "Time per close cycle", value: "-35%" },
-        { label: "Enterprise renewal rate", value: "96%" },
-      ],
-    },
-  },
 ];
 
 export const caseStudiesEs: CaseStudy[] = [
   {
     slug: "wallet-integration",
+    highlight: "+78% en volumen de transacciones tras el rediseño",
     title: "Integración de Billetera Digital + App Bancaria",
-    categories: ["App", "B2B", "FinTech"],
+    categories: ["App", "B2C", "FinTech"],
     year: "2021-2022",
     coverVariant: 0,
     role: "Product Designer → promovida a Senior durante el proyecto",
@@ -302,7 +221,7 @@ export const caseStudiesEs: CaseStudy[] = [
     decisions: [
       {
         title: "Reutilizar datos existentes del backend",
-        body: "En lugar de añadir un banner o una insignia, le dimos a la liquidación su propio lenguaje visual — un sistema de colores e íconos de estado reutilizado en todos los lugares donde aparecía el dinero: inicio, notificaciones, recibos. El costo fue más trabajo previo en el sistema de diseño, pero significó que los comercios nunca tuvieran que \"ir a revisar\" — el estado venía a ellos.",
+        body: "Trabajé con Ingeniería para traer la información que el banco ya tenía en vez de pedirle al usuario que la cargara otra vez, reduciendo el onboarding de tres pasos a uno sin resignar ningún requisito de negocio.",
       },
       {
         title: "Unificar las experiencias de transferencia",
@@ -315,7 +234,7 @@ export const caseStudiesEs: CaseStudy[] = [
     ],
     outcome: {
       heading: "El volumen de transacciones creció, y el flujo se sostuvo en el tiempo",
-      body: "Tras el rediseño, el volumen de transacciones a través de MODO creció aproximadamente un 55% — un resultado a nivel de proyecto, no atribuible únicamente a las decisiones de diseño. El producto continuó evolucionando hasta migrar, más adelante, a una implementación vía SDK.",
+      body: "Tras el rediseño, el volumen de transacciones a través de MODO creció un 78% — un resultado a nivel de proyecto, no atribuible únicamente a las decisiones de diseño. El producto continuó evolucionando hasta migrar, más adelante, a una implementación vía SDK.",
       metrics: [
         { label: "Volumen de transacciones tras el rediseño", value: "+78%" },
         { label: "Promedio CSAT", value: "+4,2 pts" },
@@ -325,9 +244,10 @@ export const caseStudiesEs: CaseStudy[] = [
   },
   {
     slug: "community-k12",
+    highlight: "Plataforma de comunidad 0→1, en desarrollo",
     title: "K12 Social Community",
     categories: ["App y Web", "EdTech", "E-learning"],
-    year: "2023–Presente",
+    year: "2025 — Presente",
     coverVariant: 1,
     role: "Senior Product Designer",
     team: "3 Product Designers · 7 Desarrolladores · 2 PMs",
@@ -341,7 +261,7 @@ export const caseStudiesEs: CaseStudy[] = [
     stats: [
       { label: "Usuarios activos mensuales", value: "68K" },
       { label: "Duración promedio de sesión", value: "15 min" },
-      { label: "Promedio CSAT", value: "No disponibles — el producto todavía está en desarrollo activo." },
+      { label: "CSAT: todavía no disponible, producto en desarrollo", value: "—" },
     ],
     decisions: [
       {
@@ -360,15 +280,12 @@ export const caseStudiesEs: CaseStudy[] = [
     outcome: {
       heading: "Todavía en desarrollo — este caso habla de proceso, no de resultados aún",
       body: "La plataforma está actualmente en desarrollo. Las métricas de adopción y los resultados de negocio todavía no están disponibles, por lo que este case study se enfoca en pensamiento de producto, diseño de sistemas y toma de decisiones, en vez de números post-lanzamiento.",
-      metrics: [
-        { label: "-", value: "-" },
-        { label: "-", value: "-" },
-        { label: "-", value: "-" },
-      ],
+      metrics: [],
     },
   },
   {
     slug: "merchant-business",
+    highlight: "Del papel en sucursal al autoservicio, 86% de adopción",
     title: "Alta de Comercios",
     categories: ["App y Web", "B2B", "B2C"],
     year: "2023-2024",
@@ -398,7 +315,7 @@ export const caseStudiesEs: CaseStudy[] = [
       },
       {
         title: "Organizar la información por grupos lógicos",
-        body: "La investigación mostró que los usuarios se bloqueaban al ver ocho estadísticas por jugador. Elegimos un único puntaje predictivo de forma y fixture para destacar primero, moviendo la ficha estadística más profunda detrás de un toque — una simplificación deliberadamente opinionada que a algunos usuarios avanzados no les gustó al principio en las pruebas, pero que mejoró de forma medible la velocidad de decisión para la mayoría.",
+        body: "Agrupé la información según los modelos mentales de los usuarios y no según la estructura interna del negocio.",
       },
     ],
     outcome: {
@@ -413,11 +330,12 @@ export const caseStudiesEs: CaseStudy[] = [
   },
   {
     slug: "management-tool",
+    highlight: "Registro activo de horas: del 20% al 78%",
     title: "Rediseño integrando IA para trackear horas",
     categories: ["B2B", "Web App","SaaS"],
     year: "2023",
     coverVariant: 3,
-    role: "Product Designer (Freelance)",
+    role: "Senior Product Designer (Freelance)",
     team: "Diseño en solitario · 2 ingenieros",
     timeline: "8 meses, 0→1",
     summary:
@@ -452,89 +370,6 @@ export const caseStudiesEs: CaseStudy[] = [
         { label: "Usuarios que conectaron su Google Calendar", value: "88%" },
         { label: "Usuarios registrando horas activamente tras el rediseño", value: "78%" },
         { label: "Promedio de horas registradas por usuario", value: "4,3 → 7,2" },
-      ],
-    },
-  },
-  {
-    slug: "flowstate",
-    title: "Flowstate",
-    categories: ["Herramienta de Productividad", "Aplicación Web"],
-    year: "2025",
-    coverVariant: 4,
-    role: "Independiente — diseño y desarrollo",
-    team: "En solitario",
-    timeline: "6 semanas",
-    summary:
-      "Un proyecto personal: un gestor de proyectos para personas que abandonan los gestores de proyectos.",
-    problem: {
-      heading: "Dejé de usar cada gestor de tareas que construí en menos de una semana",
-      body: "Este empezó como una necesidad personal más que como un encargo de cliente. Cada gestor de tareas que había probado optimizaba para capturar todo, lo que significaba que mantener la herramienta se convertía en su propio proyecto. Quise probar una premisa más acotada: qué pasaría si un gestor solo mostrara, por defecto, la única próxima acción de cada proyecto, y nada más.",
-    },
-    stats: [
-      { label: "Tiempo de construcción", value: "6 semanas" },
-      { label: "Alcance", value: "En solitario, noches y fines de semana" },
-      { label: "Estado", value: "En vivo, uso personal" },
-    ],
-    decisions: [
-      {
-        title: "Una única próxima acción visible por proyecto, todo lo demás colapsado",
-        body: "La vista principal muestra intencionalmente una sola línea por proyecto activo — su próxima acción — con el detalle completo a un clic de distancia. La restricción forzó decisiones de priorización difíciles que normalmente evitaría anotando todo.",
-      },
-      {
-        title: "Sin fechas límite por defecto",
-        body: "Las fechas creaban urgencia falsa y, irónicamente, más abandono cuando se vencían. Flowstate ordena los proyectos por impulso (qué tan reciente fue el progreso) en lugar de por fecha límite, lo que se ajustaba mejor a cómo realmente funciona la motivación en un proyecto paralelo.",
-      },
-    ],
-    outcome: {
-      heading: "La herramienta que de verdad seguí usando",
-      body: "Seis meses después, es el primer gestor de proyectos que he usado de forma continua por más de un mes — una pequeña prueba personal de que la restricción fue la correcta, aunque no le sirva a todos los flujos de trabajo.",
-      metrics: [
-        { label: "Uso continuo", value: "6+ meses" },
-        { label: "Proyectos activos rastreados", value: "14" },
-      ],
-    },
-  },
-  {
-    slug: "rain-ops",
-    title: "RAIN Ops",
-    categories: ["B2B", "SaaS", "FinTech"],
-    year: "2021",
-    coverVariant: 5,
-    role: "Diseño de Producto Senior",
-    team: "1 diseñador de producto · 2 PMs · 5 ingenieros",
-    timeline: "8 meses",
-    summary:
-      "Un panel de conciliación para equipos de finanzas ahogados en hojas de cálculo exportadas desde otros cinco sistemas.",
-    problem: {
-      heading: "El verdadero competidor era Excel, no otra herramienta SaaS",
-      body: "Los equipos de finanzas que evaluaban RAIN Ops seguían exportando nuestros datos de vuelta a hojas de cálculo para hacer el trabajo real de conciliación. Eso no era una falta de capacitación — significaba que la herramienta todavía no hacía lo único en lo que las hojas de cálculo son buenas: dejar que alguien manipule números con total confianza en lo que está viendo.",
-    },
-    stats: [
-      { label: "Clientes empresariales", value: "140+" },
-      { label: "Filas conciliadas prom. / mes", value: "2.1M" },
-      { label: "Duración del proyecto", value: "8 meses" },
-    ],
-    decisions: [
-      {
-        title: "Diseñar la tabla densa antes que el dashboard",
-        body: "Partimos de una tabla de datos de nivel financiero — densa, navegable por teclado, ordenable, con indicadores de discrepancia en línea — y tratamos los gráficos de resumen como una capa secundaria encima, invirtiendo el enfoque habitual de dashboard primero. Los líderes financieros dijeron consistentemente que confiaban más en las filas que en los gráficos, específicamente para el trabajo de conciliación.",
-      },
-      {
-        title: "Mostrar el origen de cada número, siempre",
-        body: "Cada cifra conciliada llevaba un rastro visible, a un clic, hasta su sistema de origen y marca de tiempo. Esto sumó un costo real de ingeniería para mantener los datos de procedencia de punta a punta, pero abordó directamente la brecha de confianza que enviaba a la gente de vuelta a las hojas de cálculo.",
-      },
-      {
-        title: "Acciones masivas modeladas sobre la memoria muscular de las hojas de cálculo",
-        body: "Selección múltiple, atajos de teclado y patrones de arrastrar para rellenar se tomaron deliberadamente de los modelos de interacción de hojas de cálculo en lugar de los patrones típicos de tablas SaaS, reduciendo el costo de cambio para el comportamiento exacto que intentábamos reemplazar.",
-      },
-    ],
-    outcome: {
-      heading: "Exportar a hojas de cálculo dejó de ser la salida de emergencia por defecto",
-      body: "El uso de exportación a hojas de cálculo entre cuentas activas cayó drásticamente tras el lanzamiento, y el tiempo de conciliación por ciclo de cierre bajó — la señal más clara de que la herramienta finalmente había superado a la hoja de cálculo en su propio terreno.",
-      metrics: [
-        { label: "Tasa de exportación a hojas de cálculo", value: "-61%" },
-        { label: "Tiempo por ciclo de cierre", value: "-35%" },
-        { label: "Tasa de renovación empresarial", value: "96%" },
       ],
     },
   },

@@ -20,6 +20,7 @@ export function Works() {
       </section>
 
       <section className="mx-auto max-w-[1200px] px-4 pb-24 sm:px-6 lg:pb-32">
+        <h2 className="sr-only">{ui.works.myLatest}</h2>
         <div className="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2">
           {caseStudies.map((study, i) => (
             <CaseStudyCard key={study.slug} study={study} index={i} />

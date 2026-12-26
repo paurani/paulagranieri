@@ -1,3 +1,4 @@
+import { useImageAlt } from "@/i18n/alt";
 import { useState } from "react";
 import { CaseStudyCover } from "@/components/CaseStudyCover";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,8 @@ export function SandboxImage({ slug, title, variant, index, className }: Sandbox
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
 
+  const description = useImageAlt(slug, title);
+
   if (failed) {
     return <CaseStudyCover variant={variant} index={index} className={className} />;
   }
@@ -24,7 +27,7 @@ export function SandboxImage({ slug, title, variant, index, className }: Sandbox
     <img
       key={attempt}
       src={`/images/sandbox/${slug}.${EXTENSIONS[attempt]}`}
-      alt={title}
+      alt={description}
       loading="lazy"
       className={cn("object-cover", className)}
       onError={() => {

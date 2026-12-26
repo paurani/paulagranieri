@@ -1,9 +1,13 @@
+import { Fragment } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useSiteContent, useUiStrings, useCaseStudies } from "@/i18n/hooks";
 import { Button } from "@/components/ui/button";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { Kicker } from "@/components/Kicker";
+import { Magnetic } from "@/components/Magnetic";
+import { CopyEmail } from "@/components/CopyEmail";
 import { Reveal } from "@/components/Reveal";
 
 const heroReveal = {
@@ -29,21 +33,36 @@ export function Home() {
           </Kicker>
         </motion.div>
 
-        <motion.h1
+        <h1
+          className="mt-5 max-w-5xl text-balance font-display text-display text-ink"
+        >
+          {ui.hero.headlineTokens
+            .flatMap((token) => token.text.split(" ").map((word) => ({ word, tone: token.tone })))
+            .map(({ word, tone }, i) => (
+              <Fragment key={`${word}-${i}`}>
+                <span className="inline-block overflow-hidden pb-[0.1em] -mb-[0.1em] align-bottom">
+                  <motion.span
+                    initial={{ opacity: 0, y: "100%" }}
+                    animate={{ opacity: 1, y: "0%" }}
+                    transition={{ delay: 0.2 + i * 0.055, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    className={`inline-block ${tone === "ink" ? "text-ink" : "text-ink-faint"}`}
+                  >
+                    {word}
+                  </motion.span>
+                </span>{" "}
+              </Fragment>
+            ))}
+        </h1>
+
+        <motion.p
           initial="hidden"
           animate="visible"
-          custom={0.15}
+          custom={0.22}
           variants={heroReveal}
-          className="mt-5 max-w-4xl text-balance font-display text-display text-ink"
+          className="mt-6 max-w-2xl text-body-lg text-ink-soft"
         >
-          {ui.hero.headlineTokens.map((token, i) => (
-            <span key={i}>
-              <span className={token.tone === "ink" ? "text-ink" : "text-ink-faint"}>
-                {token.text}
-              </span>{" "}
-            </span>
-          ))}
-        </motion.h1>
+          {ui.hero.subline}
+        </motion.p>
 
         <motion.p
           initial="hidden"
@@ -55,12 +74,9 @@ export function Home() {
           {ui.hero.previouslyDesignedAt}{" "}
           {site.companies.map((c, i) => (
             <span key={c.name}>
-              <a
-                href={c.href}
-                className="text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-              >
+              <Link to={c.href} className="link-grow text-ink transition-colors hover:text-accent">
                 {c.name}
-              </a>
+              </Link>
               {i < site.companies.length - 1 ? " · " : ""}
             </span>
           ))}
@@ -71,17 +87,26 @@ export function Home() {
           animate="visible"
           custom={0.4}
           variants={heroReveal}
-          className="mt-10"
+          className="mt-10 flex flex-wrap items-center gap-6"
         >
-          <Button asChild variant="stamp-lg" size="lg">
-            <a href={site.scheduleCallHref} target="_blank" rel="noopener noreferrer">
-              {ui.scheduleCall} <ArrowUpRight className="h-5 w-5" strokeWidth={1.75} />
-            </a>
-          </Button>
+          <Magnetic>
+            <Button variant="accent" size="lg" onClick={() => document.getElementById("work")?.scrollIntoView()}>
+              {ui.actions.viewWork} <ArrowDown className="h-5 w-5" strokeWidth={1.75} />
+            </Button>
+          </Magnetic>
+          <Magnetic>
+            <Button asChild variant="stamp" size="lg">
+              <a href={site.scheduleCallHref} target="_blank" rel="noopener noreferrer">
+                {ui.scheduleCall} <ArrowUpRight className="h-5 w-5" strokeWidth={1.75} />
+              </a>
+            </Button>
+          </Magnetic>
+          <CopyEmail />
         </motion.div>
       </section>
 
       <section id="work" className="mx-auto max-w-[1200px] px-4 pb-24 sm:px-6 lg:pb-32">
+        <h2 className="sr-only">{ui.works.selectedWorks}</h2>
         <div className="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2">
           {caseStudies.map((study, i) => (
             <CaseStudyCard key={study.slug} study={study} index={i} />

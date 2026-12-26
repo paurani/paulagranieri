@@ -21,7 +21,7 @@ export function Sandbox() {
       <div className="mt-16 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2">
         {experiments.map((e, i) => (
           <Reveal key={e.slug} delay={Math.min(i * 0.08, 0.32)}>
-            <div className="overflow-hidden rounded-2xl border border-line">
+            <div className="overflow-hidden rounded-2xl border border-line [&_img]:transition-transform [&_img]:duration-700 hover:[&_img]:scale-[1.03]">
               <SandboxImage
                 slug={e.slug}
                 title={e.title}
@@ -32,7 +32,7 @@ export function Sandbox() {
             </div>
             <div className="mt-4 flex items-start justify-between gap-4">
               <div>
-                <h3 className="font-display text-h3 text-ink">{e.title}</h3>
+                <h2 className="font-display text-h3 text-ink">{e.title}</h2>
                 <p className="mt-2 max-w-md text-small text-ink-soft">{e.note}</p>
               </div>
               <Badge variant="accent" className="shrink-0">

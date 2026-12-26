@@ -147,7 +147,34 @@
 }
 
 @layer utilities {
+  /* Underline that grows from the left on hover / keyboard focus. */
+  .link-grow {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 350ms cubic-bezier(0.22, 1, 0.36, 1), color 300ms ease;
+  }
+  :is(a, .group):is(:hover, :focus-visible) .link-grow,
+  a.link-grow:is(:hover, :focus-visible) {
+    background-size: 100% 1px;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* Circular theme reveal (View Transitions). */
+.theme-switching *, .theme-switching *::before, .theme-switching *::after {
+  transition: none !important;
+}
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-switching::view-transition-new(root) {
+  animation: theme-reveal 650ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(150% at var(--reveal-x) var(--reveal-y)); }
 }
